@@ -1,6 +1,6 @@
-const CACHE = 'xiaoyu-offline-v2';
+const CACHE = 'xiaoyu-offline-v3';
 const BASE = new URL('.', self.registration.scope);
-const APP_FILES = ['index.html', 'style.css', 'app.js', 'manifest.webmanifest'].map(file => new URL(file, BASE).href);
+const APP_FILES = ['index.html', 'style.css', 'voice.css', 'app.js', 'manifest.webmanifest'].map(file => new URL(file, BASE).href);
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {

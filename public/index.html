@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f5f1e8">
   <title>小鱼 · 做饭小助手</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./voice.css">
 </head>
 <body>
   <header class="topbar"><div><span class="eyebrow">COOKING COMPANION</span><h1>小鱼</h1></div><span class="avatar">鱼</span></header>
@@ -17,6 +18,7 @@
         <button class="card recipe-card" data-open="recipes"><span class="icon">▤</span><strong>菜谱</strong><small>记录与整理家常菜</small></button>
         <button class="card diet-card" data-open="diet"><span class="icon">◷</span><strong>三餐记录</strong><small>记下每天吃了什么</small></button>
         <button class="card notes-card" data-open="notes"><span class="icon">✎</span><strong>试验手册</strong><small>保存下厨心得</small></button>
+        <button class="card voice-card" data-open="voice"><span class="icon">🎙</span><strong>语音助手</strong><small>用语音操作小鱼</small></button>
       </div>
       <div class="tip"><span>今日小贴士</span><p>慢慢来，饭菜会记住你的用心。</p></div>
     </section>
@@ -43,6 +45,19 @@
     </section>
     <section id="recipes" class="view"><button class="back" data-back>‹ 返回</button><p class="eyebrow">RECIPE BOX</p><h2>菜谱</h2><div class="empty"><span>▤</span><strong>菜谱收纳处</strong><p>网页版本的菜谱编辑功能待加入。</p></div></section>
     <section id="notes" class="view"><button class="back" data-back>‹ 返回</button><p class="eyebrow">KITCHEN NOTES</p><h2>试验手册</h2><div class="empty"><span>✎</span><strong>灵感和心得</strong><p>网页版本的试验记录功能待加入。</p></div></section>
+    <section id="voice" class="view">
+      <button class="back" data-back>‹ 返回</button><p class="eyebrow">VOICE COMPANION</p><h2>语音助手</h2>
+      <div class="voice-panel">
+        <p id="voice-status" role="status" aria-live="polite">点麦克风，说一句简短指令。</p>
+        <button class="voice-mic" id="voice-listen" type="button" aria-label="开始语音识别">🎙<span>点击说话</span></button>
+        <p class="voice-heard" id="voice-heard">识别内容会显示在这里</p>
+        <div class="voice-controls"><button class="secondary" id="voice-install" type="button">准备离线识别</button><button class="secondary" id="voice-test" type="button">试听小鱼声音</button><button class="secondary" id="voice-stop" type="button">停止播报</button></div>
+      </div>
+      <div class="voice-help"><strong>可以试着说</strong><p>“你好” · “打开定时” · “开始计时” · “暂停” · “继续” · “重置时间” · “加一分钟” · “打开三餐记录” · “新增记录” · “回到首页”</p></div>
+      <form class="voice-text-form" id="voice-text-form"><label for="voice-text">也可以输入指令<input id="voice-text" maxlength="100" placeholder="例如：重置时间"></label><button class="primary" type="submit">执行指令</button></form>
+      <div class="voice-help bluetooth-help"><strong>使用蓝牙耳麦</strong><p>先到手机系统的“设置 → 蓝牙”配对并连接耳麦，再回到本页面。浏览器获得麦克风权限后，会在手机和浏览器支持时使用系统当前的麦克风及声音输出。网页不能代替手机设置来配对普通蓝牙耳麦。</p></div>
+      <p class="muted voice-privacy">语音识别仅在浏览器支持已安装的中文离线识别模型时启用；本页面不会把语音发送给大模型。浏览器不支持离线识别时会提示，三餐和定时仍可照常使用。</p>
+    </section>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <nav class="bottom-nav"><button data-home><span>⌂</span>首页</button><button data-open="timer"><span>⌛</span>定时</button><button data-open="diet"><span>◷</span>记录</button></nav>
