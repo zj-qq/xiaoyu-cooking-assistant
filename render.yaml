@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: xiaoyu-cooking-assistant
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: xiaoyu-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true

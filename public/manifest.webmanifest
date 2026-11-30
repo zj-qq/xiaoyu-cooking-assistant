@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "小鱼做饭小助手",
+  "short_name": "小鱼",
+  "description": "离线使用的厨房定时与三餐记录工具",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f5f1e8",
+  "icons": []
+}

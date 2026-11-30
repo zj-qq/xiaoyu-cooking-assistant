@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>小鱼 · 做饭小助手</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar"><div><span class="eyebrow">COOKING COMPANION</span><h1>小鱼</h1></div><span class="avatar">鱼</span></header>
+  <main>
+    <section id="home" class="view active">
+      <p class="welcome">今天想做点什么？</p>
+      <div class="cards">
+        <button class="card timer-card" data-open="timer"><span class="icon">⌛</span><strong>厨房定时</strong><small>把握每一分火候</small></button>
+        <button class="card recipe-card" data-open="recipes"><span class="icon">▤</span><strong>菜谱</strong><small>记录与整理家常菜</small></button>
+        <button class="card diet-card" data-open="diet"><span class="icon">◷</span><strong>三餐记录</strong><small>记下每天吃了什么</small></button>
+        <button class="card notes-card" data-open="notes"><span class="icon">✎</span><strong>试验手册</strong><small>保存下厨心得</small></button>
+      </div>
+      <div class="tip"><span>今日小贴士</span><p>慢慢来，饭菜会记住你的用心。</p></div>
+    </section>
+    <section id="timer" class="view">
+      <button class="back" data-back>‹ 返回</button><p class="eyebrow">KITCHEN TIMER</p><h2>厨房定时</h2>
+      <div class="timer-face"><div class="hourglass">⌛</div><div id="time">03:00</div><p id="timer-state">准备好了就开始吧</p></div>
+      <div class="adjust"><button data-action="minus">− 1 分钟</button><button data-action="plus">+ 1 分钟</button></div>
+      <div class="timer-actions"><button class="primary" id="toggle">开始</button><button class="secondary" id="reset">重置</button></div>
+    </section>
+    <section id="diet" class="view">
+      <button class="back" data-back>‹ 返回</button><p class="eyebrow">MEAL JOURNAL</p><h2>三餐记录</h2>
+      <div class="toolbar"><button id="prev-year">‹</button><strong id="year"></strong><button id="next-year">›</button><button class="secondary" id="export-records">导出</button><button class="secondary" id="import-records">导入</button><input id="import-file" type="file" accept="application/json,.json" hidden><button class="primary add" id="add-record">＋ 新增</button></div>
+      <div class="analysis"><strong>最近七天三餐记录分析</strong><span>营养分析待专业资料确认</span></div>
+      <div class="table-wrap"><table><thead><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐</th></tr></thead><tbody id="records"></tbody></table></div>
+      <p class="muted">点击记录可编辑。营养比例和建议暂不生成。</p>
+    </section>
+    <section id="record-form" class="view">
+      <button class="back" data-back>‹ 返回</button><p class="eyebrow">MEAL JOURNAL</p><h2 id="form-title">新增三餐</h2>
+      <label>日期<input id="record-date" type="date"></label>
+      <label>早餐<input id="meal-0" maxlength="120" placeholder="例如：鸡蛋、牛奶"></label>
+      <label>午餐<input id="meal-1" maxlength="120" placeholder="例如：米饭、青菜"></label>
+      <label>晚餐<input id="meal-2" maxlength="120" placeholder="例如：番茄面"></label>
+      <p class="muted">至少填写一餐。记录保存在这部手机上。</p><button class="primary full" id="save-record">保存记录</button>
+    </section>
+    <section id="recipes" class="view"><button class="back" data-back>‹ 返回</button><p class="eyebrow">RECIPE BOX</p><h2>菜谱</h2><div class="empty"><span>▤</span><strong>菜谱收纳处</strong><p>网页版本的菜谱编辑功能待加入。</p></div></section>
+    <section id="notes" class="view"><button class="back" data-back>‹ 返回</button><p class="eyebrow">KITCHEN NOTES</p><h2>试验手册</h2><div class="empty"><span>✎</span><strong>灵感和心得</strong><p>网页版本的试验记录功能待加入。</p></div></section>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <nav class="bottom-nav"><button data-home><span>⌂</span>首页</button><button data-open="timer"><span>⌛</span>定时</button><button data-open="diet"><span>◷</span>记录</button></nav>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
