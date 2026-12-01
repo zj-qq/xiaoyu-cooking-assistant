@@ -9,7 +9,7 @@ const scrypt = promisify(scryptCallback);
 const root = fileURLToPath(new URL('.', import.meta.url));
 const dataDir = process.env.DATA_DIR || join(root, 'data');
 const dbFile = join(dataDir, 'app.json');
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.wasm': 'application/wasm' };
 const sessionSecret = process.env.SESSION_SECRET || randomBytes(32).toString('hex');
 let db = { users: {}, records: {} };
 let writeQueue = Promise.resolve();
@@ -55,7 +55,7 @@ const server = http.createServer(async (req, res) => {
     }
     const file = url.pathname === '/' ? 'index.html' : normalize(decodeURIComponent(url.pathname).replace(/^\/+/, ''));
     if (file.startsWith('..')) { res.writeHead(403).end(); return; }
-    try { const data = await readFile(join(root, 'public', file)); res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(data); }
+    try { const data = await readFile(join(root, 'dist', file)); res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(data); }
     catch { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found'); }
   } catch (error) { console.error('Request failed:', error.message); send(res, 400, { error: '请求处理失败' }); }
 });

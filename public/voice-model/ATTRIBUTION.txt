@@ -1,0 +1,7 @@
+Chinese speech recognition model
+Name: sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01
+Source: https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01
+License: Apache-2.0
+
+The model is quantized for smaller downloads and runs locally in the browser using WebAssembly.
+The model card identifies the license as Apache-2.0.

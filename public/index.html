@@ -51,12 +51,12 @@
         <p id="voice-status" role="status" aria-live="polite">点麦克风，说一句简短指令。</p>
         <button class="voice-mic" id="voice-listen" type="button" aria-label="开始语音识别">🎙<span>点击说话</span></button>
         <p class="voice-heard" id="voice-heard">识别内容会显示在这里</p>
-        <div class="voice-controls"><button class="secondary" id="voice-install" type="button">准备离线识别</button><button class="secondary" id="voice-test" type="button">试听小鱼声音</button><button class="secondary" id="voice-stop" type="button">停止播报</button></div>
+        <div class="voice-controls"><button class="secondary" id="voice-install" type="button">下载离线语音包</button><button class="secondary" id="voice-test" type="button">试听小鱼声音</button><button class="secondary" id="voice-stop" type="button">停止播报</button></div>
       </div>
       <div class="voice-help"><strong>可以试着说</strong><p>“你好” · “打开定时” · “开始计时” · “暂停” · “继续” · “重置时间” · “加一分钟” · “打开三餐记录” · “新增记录” · “回到首页”</p></div>
       <form class="voice-text-form" id="voice-text-form"><label for="voice-text">也可以输入指令<input id="voice-text" maxlength="100" placeholder="例如：重置时间"></label><button class="primary" type="submit">执行指令</button></form>
       <div class="voice-help bluetooth-help"><strong>使用蓝牙耳麦</strong><p>先到手机系统的“设置 → 蓝牙”配对并连接耳麦，再回到本页面。浏览器获得麦克风权限后，会在手机和浏览器支持时使用系统当前的麦克风及声音输出。网页不能代替手机设置来配对普通蓝牙耳麦。</p></div>
-      <p class="muted voice-privacy">语音识别仅在浏览器支持已安装的中文离线识别模型时启用；本页面不会把语音发送给大模型。浏览器不支持离线识别时会提示，三餐和定时仍可照常使用。</p>
+      <p class="muted voice-privacy">首次使用需联网下载约 41 MB 的离线识别资源（含中文模型和识别引擎）。下载后，识别在手机本地运行，语音不会上传；请保持页面打开并允许麦克风。</p>
     </section>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
